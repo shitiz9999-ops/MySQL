@@ -1,0 +1,83 @@
+DROP DATABASE IF EXISTS training_functions;
+CREATE DATABASE training_functions;
+USE training_functions;
+CREATE TABLE CourseEnrollments (
+StudentID INT PRIMARY KEY,
+FirstName VARCHAR(40),
+LastName VARCHAR(40),
+CourseName VARCHAR(40),
+Fee DECIMAL(10,2),
+EnrollmentDate DATE,
+CompletionDate DATE
+);
+
+INSERT INTO CourseEnrollments
+(StudentID, FirstName, LastName, CourseName, Fee, EnrollmentDate, CompletionDate)
+VALUES
+(101, 'aman', 'Sharma', 'Python', 12500.75, '2026-01-05', '2026-03-20'),
+(102, 'priya', 'Verma', 'MySQL', 9800.40, '2026-01-12', '2026-02-28'),
+(103, 'rahul', 'Singh', 'Python', 15750.90, '2026-02-01', '2026-04-15'),
+(104, 'neha', 'Gupta', 'Power BI', 11200.25, '2026-02-10', '2026-05-05'),
+(105, 'ishita', 'Kapoor', 'MySQL', 8900.60, '2026-03-03', '2026-04-22'),
+(106, 'arjun', 'Mehta', 'Python', 13650.15, '2026-03-15', '2026-06-10'),
+(107, 'simran', 'Joshi', 'Power BI', 10400.95, '2026-04-01', '2026-06-30'),
+(108, 'vikas', 'Rao', 'MySQL', 7600.50, '2026-04-18', '2026-05-29'),
+(109, 'kiran', 'Malik', 'Python', 14999.99, '2026-05-02', '2026-07-25'),
+(110, 'rohan', 'Sethi', 'Power BI', 11950.35, '2026-05-20', '2026-08-14');
+
+SELECT * FROM CourseEnrollments;
+
+select concat(upper(FirstName),space(1),upper(lastname)) as fullname from CourseEnrollments;                                      #1
+
+select concat(upper(substring(firstname,1,1)), substring(firstname,2,5),' ',lastname) from CourseEnrollments;                     #2
+                 
+select concat(upper(left(CourseName,3)),'-',StudentID) as studentcode from CourseEnrollments;                                     #3
+
+select reverse(firstname) as reverse_firstname, char_length(firstname) as firstname_charcount from CourseEnrollments;             #4
+
+select firstname,locate('a',firstname) as position from CourseEnrollments;                                                        #5
+
+select upper(replace(firstname,'a',0)) from CourseEnrollments;                                                                    #6
+
+select lpad(firstname,12,0) from CourseEnrollments;                                                                               #7
+
+select concat(right(CourseName,2),'-', left(firstname,2)) as course_lable from CourseEnrollments;                                 #8
+
+select concat(upper(left(firstname,3)),lower(right(lastname,2))) as 9thquerry from CourseEnrollments;                             #9
+
+select round(fee,1) as round_fee from CourseEnrollments;                                                                          #10
+
+select ceil(fee) as fee_uppwrd, floor(fee) as fee_downwrd from CourseEnrollments;                                                 #11       
+
+select fee, mod(fee,500) as reminder from CourseEnrollments;                                                                      #12
+
+select abs(fee - 10000) as difference  from CourseEnrollments;                                                                    #13
+
+select round(fee * 1.18,2) as multiply_fee  from CourseEnrollments;                                                               #14
+
+select format(fee,2) as 15thquerry  from CourseEnrollments;                                                                       #15
+
+
+select year(EnrollmentDate) as enrolment_year, monthname(EnrollmentDate) as enrolment_year, dayname(EnrollmentDate) as enrolment_year from CourseEnrollments;      #16   
+
+
+select date_format(EnrollmentDate,'%D, %M, %Y') as enrolment_date, date_format(CompletionDate, '%M, %D, %Y') as completion_date from CourseEnrollments;            #17
+
+select timediff(CompletionDate, EnrollmentDate) as work_days from CourseEnrollments;                                                                               #18
+
+select EnrollmentDate, date_add(date_add(EnrollmentDate, interval 1 month), interval 10 day) as Addenrolmentdate from CourseEnrollments;                           #19
+
+
+select CompletionDate, date_sub(CompletionDate, interval 7 day) as 7_daysbefore from CourseEnrollments;                                                            #20
+
+select timediff(CompletionDate, EnrollmentDate) as completion_months from CourseEnrollments;                                                                       #21
+
+select EnrollmentDate, date_add(date_add(date_add(EnrollmentDate, interval 1 year), interval 2 month), interval 5 day) as forwarddate from CourseEnrollments;      #22
+
+
+
+select dayname(EnrollmentDate) as dayenrolment, dayname(CompletionDate) as daycomplete from CourseEnrollments;                                                      #23
+
+select timestampdiff(day,EnrollmentDate, curdate()) as totalworktime from CourseEnrollments;                                                                        #24
+
+select CompletionDate, date_format(date_add(CompletionDate, interval 15 day), '%D, %M, %Y') as 15daysofcompletion from CourseEnrollments;                           #25
